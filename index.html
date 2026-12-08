@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Suman Tamang Gole — Platform Engineer (Backend Background)</title>
+<meta name="description" content="Platform Engineer with backend background. Python backend engineer who runs what he ships on AWS and Kubernetes. Open to remote EU/APAC and consulting.">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('stg-theme');if(t)document.documentElement.setAttribute('data-theme',t);else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light');}catch(e){}</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">STG<span>.</span></a>
+    <nav class="links">
+      <a href="#proof">Proof</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#consulting">Consulting</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="Suman_Tamang_Gole_DevOps.pdf">Resume PDF</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero wrap">
+  <p class="kicker">Available immediately · Lalitpur, Nepal (UTC+5:45) · Remote EU / APAC overlap</p>
+  <h1>Suman Tamang Gole</h1>
+  <h2>Platform Engineer <span class="muted">(Backend Background)</span></h2>
+  <p class="lede">Python backend engineer who runs what he ships: from REST/GraphQL APIs and event-driven services (100K+ msgs/day) to Terraform/CDK-authored infrastructure, CI/CD automation, and production observability. I own services end-to-end — I build the backend, then run it in production.</p>
+  <div class="cta">
+    <a class="btn" href="#contact">Hire / Consult</a>
+    <a class="btn ghost" href="https://github.com/golesuman" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+    <a class="btn ghost" href="https://linkedin.com/in/golesuman" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn</a>
+  </div>
+</section>
+
+<section id="proof" class="strip">
+  <div class="wrap grid4">
+    <div><strong>2,400+</strong><span>service releases (Kinyo)</span></div>
+    <div><strong>100K+</strong><span>msgs/day · 10K IoT devices</span></div>
+    <div><strong>p95 &lt;100ms</strong><span>1M+ row search @100 VU k6</span></div>
+    <div><strong>-50%</strong><span>Docker build time · Lambda cost cut</span></div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <h3>Experience</h3>
+  <div class="card">
+    <div class="card-head"><strong>Software Engineer — Truenary Solutions</strong><span>Nov 2022 – Present</span></div>
+    <ul>
+      <li>Built and operated <strong>serverless and containerized backends</strong> on AWS (Lambda, API Gateway, AppSync) and Kubernetes — 7 microservices + 3 frontends in production</li>
+      <li>Authored IaC with <strong>Terraform / AWS CDK / CDK8s</strong> — PR-reviewed reusable modules across staging/prod</li>
+      <li>Event-driven at scale: <strong>100K+ msgs/day from 10K+ devices</strong> (MQTT → SQS → Lambda → DynamoDB) + RabbitMQ/Redis flows</li>
+      <li>Observability with <strong>Datadog, Sentry, HyperDX</strong> — dashboards + actionable alerts, MTTD to minutes</li>
+      <li>Owned <strong>CI/CD</strong> (GitHub Actions, GitLab CI) — parallel matrix, rollback-safe releases, dry-run validation + post-deploy smoke suites</li>
+      <li>Prod troubleshooting for perf/reliability/cost — e.g. scheduled Lambda provisioned-concurrency (warm at peak, zero overnight)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-head"><strong>Python Developer Intern — Truenary Solutions</strong><span>Aug 2022 – Nov 2022</span></div>
+    <ul><li>Built and tested REST APIs with Python/Django; assisted CI/CD and deployments.</li></ul>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <h3>Key projects</h3>
+
+  <div class="card">
+    <div class="card-head"><strong>Kinyo — Restaurant Platform · Platform Engineer (Tech Lead)</strong><span>Oct 2025 – Present</span></div>
+    <ul>
+      <li>Deployed/operated <strong>7 microservices + 3 frontends on Kubernetes</strong> (DigitalOcean, staging+prod) — Knative + Fission, <strong>2,400+ releases</strong> auto-tagged per merge</li>
+      <li>Manifests as code with <strong>CDK8s</strong>; GitLab CI parallel matrix + <code>kubectl apply --dry-run=server</code> + smoke suites</li>
+      <li>Built/operated <strong>Apollo Federation</strong> — 6 subgraphs → supergraph, contract check at commit; WebSocket subscriptions</li>
+      <li>Release train: weekly train, additive-only migrations, Knative revisions as rollback units; Ingress + cert-manager, <strong>KEDA</strong>, Percona MySQL operator</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Abra — Smart Home & IoT · Backend/DevOps</strong><span>2023 – 2025</span></div>
+    <ul>
+      <li>Built user/device APIs (REST+GraphQL); EV charging per <strong>OCPP 1.6</strong></li>
+      <li>Operated serverless infra for <strong>10K+ devices, 100K+ MQTT msgs/day</strong> into SQS → Lambda → DynamoDB (CDK/Terraform)</li>
+      <li>Cut Lambda cost with scheduled autoscaling; automated mobile publishing (GitLab CI/CD, Codemagic)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>ERP — Sales/Purchase/Inventory · Backend</strong><span>Mar 2026 – Present</span></div>
+    <ul>
+      <li>Hybrid search over <strong>1M+ rows (p95 &lt;100ms, p99 &lt;1s @ 100-VU k6)</strong> — SQL Server FTS for item names + regex-routed indexed seek for invoice/serial codes to avoid <code>INV-</code> prefix noise</li>
+      <li>Schema design (normalization trade-offs), deployment automation + backups/migrations, warehouse-scoped RBAC; migrated .NET (C#) system from Windows host to <strong>containerized Linux (Docker)</strong></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Merostyle — Multi-tenant E-commerce · Backend/DevOps</strong><span>May – Oct 2025</span></div>
+    <ul><li>DRF APIs, atomic transactions, live order notifications, AI product descriptions; CDN static delivery, backups, GitHub Actions CI/CD with rollback.</li></ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><strong>Sojolink — Dynamic Links · Backend/DevOps</strong><span>Mar – Sep 2025</span></div>
+    <ul><li>Firebase-dynamic-links alternative (Python, multi-tenant deep links); Stripe usage-based limits; GitHub Actions deploys.</li></ul>
+  </div>
+</section>
+
+<section class="wrap">
+  <h3>Skills</h3>
+  <div class="skills">
+    <div><strong>Cloud & IaC</strong><p>AWS (Lambda, API GW, AppSync, SQS, DynamoDB, RDS), Terraform, CDK, CDK8s</p></div>
+    <div><strong>Containers</strong><p>Docker, Kubernetes (Knative, Ingress, cert-manager, Fission, KEDA), Helm</p></div>
+    <div><strong>CI/CD</strong><p>GitHub Actions, GitLab CI (matrix), Codemagic; OIDC, build-once-deploy-many</p></div>
+    <div><strong>Observability</strong><p>Datadog, Sentry, HyperDX, SignOz, ELK; SLI/SLO, incident triage</p></div>
+    <div><strong>Data & Messsaging</strong><p>MQTT, SQS, RabbitMQ, Redis, Celery; Postgres, SQL Server FTS, MySQL, ClickHouse, MongoDB</p></div>
+    <div><strong>Languages</strong><p>Python, JavaScript, C# (.NET); REST, GraphQL</p></div>
+  </div>
+</section>
+
+<section id="consulting" class="wrap">
+  <h3>Consulting</h3>
+  <p class="muted">Fixed-scope first, then retainer. Async-first, EU/APAC overlap.</p>
+  <div class="grid3">
+    <div class="card"><strong>1. K8s Production Audit</strong><p>Manifests-as-code review, Ingress/TLS, autoscaling (KEDA/HPA), probes/resources, observability gaps. You get a prioritized fix list + 1-week fix pass.</p></div>
+    <div class="card"><strong>2. CI/CD + Release Train</strong><p>Build-once-deploy-many, OIDC, dry-run validation, smoke suites, rollback-safe lanes. From click-ops to weekly train.</p></div>
+    <div class="card"><strong>3. Cost + Perf Rescue</strong><p>Lambda/K8s rightsizing, Docker layer caching, DB index/FTS tuning (like 1M-row sub-100ms search). Measured before/after with k6 + dashboards.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h3>Contact</h3>
+  <div class="card">
+    <p>Email: <a href="mailto:golesmn@gmail.com">golesmn@gmail.com</a> · Phone: +977 974-469-7607 · Lalitpur, Nepal</p>
+    <p><a href="https://linkedin.com/in/golesuman" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> linkedin.com/in/golesuman</a> · <a href="https://github.com/golesuman" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> github.com/golesuman</a></p>
+    <p class="muted">Open to full-time Platform/DevOps roles and consulting. Fastest reply via email with a 2-line problem statement.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap muted">© Suman Tamang Gole · Static site for GitHub Pages · Last update Dec 2026</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
