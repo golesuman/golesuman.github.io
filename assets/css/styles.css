@@ -23,8 +23,6 @@ body{margin:0;background:var(--bg);color:var(--body);
 .tag{margin:14px 0 0;max-width:30ch;line-height:1.6}
 .status{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:13px;color:var(--body)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex:none}
-.hire{display:inline-block;margin-top:10px;color:var(--heading);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
-.hire:hover{color:var(--accent)}
 nav ul{list-style:none;margin:52px 0 0;padding:0}
 nav a{display:flex;align-items:center;gap:12px;padding:9px 0;
   color:var(--body);text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
@@ -62,12 +60,6 @@ strong{color:var(--heading);font-weight:600}
 .tags li{font-size:11.5px;font-weight:500;line-height:1;color:var(--accent);
   background:color-mix(in srgb,var(--accent) 12%,transparent);
   border-radius:999px;padding:5px 11px}
-
-.viewlink{display:inline-flex;align-items:center;gap:6px;margin-top:22px;
-  color:var(--heading);font-weight:600;font-size:14.5px;text-decoration:none}
-.viewlink:hover{text-decoration:underline;text-underline-offset:3px}
-.viewlink .arr{transition:transform .15s}
-.viewlink:hover .arr{transform:translate(3px,-3px)}
 
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
