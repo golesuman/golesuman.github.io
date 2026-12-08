@@ -31,6 +31,6 @@ code{background:var(--codebg);border:1px solid var(--line);border-radius:6px;pad
 .skills p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 a{color:var(--accent)}
-[data-theme="light"] .btn{color:#fff}
+[data-theme="light"] .btn:not(.ghost){color:#fff}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0 34px;font-size:13px}
 @media(max-width:760px){.grid4{grid-template-columns:repeat(2,1fr)}.skills,.grid3{grid-template-columns:1fr}.hero h1{font-size:34px}.links{display:none}}
