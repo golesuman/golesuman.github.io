@@ -32,9 +32,9 @@ nav .line{display:block;width:26px;height:1px;background:var(--body);transition:
 nav a:hover{color:var(--heading)}
 nav a:hover .line{width:44px;background:var(--heading)}
 .social{list-style:none;display:flex;align-items:center;gap:18px;margin:40px 0 0;padding:0}
-.social svg{width:22px;height:22px;fill:var(--heading);opacity:.75;transition:opacity .15s,fill .15s}
+.social svg{width:20px;height:20px;fill:var(--heading);opacity:.75;transition:opacity .15s,fill .15s}
 .social a:hover svg{fill:var(--accent);opacity:1}
-.social .resume svg{width:20px;height:20px;fill:var(--heading);opacity:.75}
+.social .resume svg{width:19px;height:19px;fill:var(--heading);opacity:.75}
 .social .resume:hover svg{fill:var(--accent);opacity:1}
 .tbtn{position:fixed;top:22px;right:26px;z-index:50;background:transparent;border:0;color:var(--body);cursor:pointer;padding:6px;display:flex;align-items:center;border-radius:8px}
 .tbtn:hover{color:var(--heading);background:var(--hover)}
