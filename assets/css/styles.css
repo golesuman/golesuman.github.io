@@ -44,7 +44,7 @@ nav a:hover .line{width:44px;background:var(--heading)}
 
 /* ---------- right column ---------- */
 main{padding:96px 0 64px;max-width:680px}
-section{margin-bottom:110px}
+section{margin-bottom:110px;scroll-margin-top:96px}
 section>p{margin:0 0 18px}
 strong{color:var(--heading);font-weight:600}
 .muted{color:var(--body)}
@@ -54,12 +54,19 @@ strong{color:var(--heading);font-weight:600}
 .row:hover{background:var(--hover)}
 .date{font-family:var(--mono);font-size:12px;margin:5px 0 0;color:var(--body);letter-spacing:.01em}
 .row h3{margin:0 0 6px;font-size:15.5px;font-weight:600;color:var(--heading);letter-spacing:-.01em;line-height:1.4}
+.row h3 .badge{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--body);
+  border:1px solid color-mix(in srgb,var(--body) 35%,transparent);border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap;vertical-align:2px}
 .row p{margin:0 0 0;font-size:14px;line-height:1.7}
 
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
 .tags li{font-size:11.5px;font-weight:500;line-height:1;color:var(--accent);
   background:color-mix(in srgb,var(--accent) 12%,transparent);
   border-radius:999px;padding:5px 11px}
+
+.row .plinks{margin:10px 0 0}
+.plinks a{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:500}
+.plinks svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.plinks a:hover svg{transform:translate(1px,-1px)}
 
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -80,4 +87,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   section{margin-bottom:72px}
   .row{grid-template-columns:1fr;gap:4px}
   .date{margin:0}
+  section{scroll-margin-top:20px}
 }
