@@ -54,7 +54,7 @@
           <p class="date">Aug 2022 — Dec 2026</p>
           <div class="body">
             <h3>Software Engineer · Truenary Solutions</h3>
-            <p>Built and operated serverless + containerized backends (Lambda, API Gateway, AppSync, Kubernetes) — 7 microservices + 3 frontends in production across client platforms. Authored Terraform/CDK/CDK8s modules; owned CI/CD day-to-day (GitHub Actions, GitLab CI) with parallel matrix pipelines, rollback-safe releases, dry-run validation, and post-deploy smoke suites. Observability with Datadog/Sentry/HyperDX, including custom firmware-install metrics for an IoT platform.</p>
+            <p>Built and operated serverless + containerized backends (Lambda, API Gateway, AppSync, Kubernetes) — 7 microservices + 3 frontends in production across client platforms. Authored Terraform/CDK/CDK8s modules; owned CI/CD day-to-day (GitHub Actions, GitLab CI) with parallel matrix pipelines, rollback-safe releases, dry-run validation, and post-deploy smoke suites. Observability with Datadog/Sentry/HyperDX across client platforms.</p>
             <ul class="tags" aria-label="Technologies"><li>AWS</li><li>Kubernetes</li><li>Terraform</li><li>CDK/CDK8s</li><li>CI/CD</li><li>Datadog</li></ul>
           </div>
         </li>
@@ -67,7 +67,7 @@
           <p class="date">2025 — Dec 2026</p>
           <div class="body">
             <h3>Kinyo — Restaurant Management Platform</h3>
-            <p>Technical lead for 6 engineers (design/code reviews, release and architecture decisions, monitoring) and platform owner. Kubernetes (DigitalOcean, staging + prod) with Knative + Fission, manifests as code via CDK8s, GitLab matrix CI with server-side dry-run validation and automated smoke suites. Designed the weekly release train — additive-only migrations, backup-first destructive releases, Knative revisions as rollback units. Ingress + cert-manager TLS, KEDA autoscaling, Percona MySQL operator. 2,400+ auto-tagged releases; Docker builds optimized with slimmer base images and multi-stage builds.</p>
+            <p>Technical lead for 6 engineers (design/code reviews, release and architecture decisions, monitoring) and platform owner. Kubernetes (DigitalOcean, staging + prod) with Knative + Fission, manifests as code via CDK8s, GitLab matrix CI with server-side dry-run validation and automated smoke suites. Designed the weekly release train — additive-only migrations, backup-first destructive releases, Knative revisions as rollback units. Ingress + cert-manager TLS, KEDA autoscaling, Percona MySQL operator. 2,400+ auto-tagged releases; Docker builds optimized with slimmer base images and multi-stage builds — image size reduced from 2 GB to under 300 MB, with build time cut.</p>
             <p class="plinks"><a href="https://www.kinyoapp.com/" target="_blank" rel="noopener">kinyoapp.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
             <ul class="tags" aria-label="Technologies"><li>Kubernetes</li><li>Knative</li><li>CDK8s</li><li>GitLab CI</li><li>Apollo Federation</li><li>KEDA</li></ul>
           </div>
@@ -76,7 +76,7 @@
           <p class="date">2023 — 2025</p>
           <div class="body">
             <h3>Abra — Smart Home &amp; IoT Platform</h3>
-            <p>Built user/device APIs (REST + GraphQL) incl. EV charging per OCPP 1.6. Recorded firmware-install success/failure metrics in Datadog for an AWS serverless IoT platform serving 10,000+ devices (100K+ MQTT msgs/day through SQS → Lambda → DynamoDB, IaC with CDK/Terraform) — update outcomes visible beyond infrastructure alerts. Segmented Lambda provisioned concurrency by usage pattern — PC=1 floor for low-volume production functions so emergency alerts avoid cold starts, no PC for continuously busy functions kept warm by frequent message handling, scheduled scaling warm at peak / zero overnight.</p>
+            <p>Built backend features on the Abra smart-home platform (Python 3.11, AWS CDK, Lambda, AppSync, DynamoDB, EventBridge, IoT Core) — device command dispatch and hub reset, account deletion across Cognito/AppSync/DynamoDB/Emarsys, least-privilege Retool/Odoo access, and user/device APIs incl. EV charging per OCPP 1.6. Built Datadog observability for OTA/firmware installs, alarm activations, device registrations, and hub installations; segmented Lambda provisioned concurrency by usage pattern and added ECR lifecycle cleanup, cutting idle compute and registry spend. Drove release engineering across 3 repos — backend, ESP32 firmware, and Flutter — Dockerized firmware/Flutter build images, semantic-release + GitLab Releases, Codemagic dev/preprod/prod mobile pipelines, dSYM/symbol upload to Datadog, canary/OTA jobs, on-demand EC2 runners, and GitLab OIDC→AWS. Added quality and security gates: secret detection with historic scan, Flutter license-compliance scanning, SonarQube coverage, commitlint/MR issue checks, MR templates, Jira updates, and a GitLab→Slack QA approval notifier.</p>
             <p class="plinks"><a href="https://www.felltech.io/abraos-cloud" target="_blank" rel="noopener">felltech.io/abraos-cloud<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
             <ul class="tags" aria-label="Technologies"><li>AWS Lambda</li><li>SQS</li><li>DynamoDB</li><li>MQTT</li><li>OCPP 1.6</li></ul>
           </div>
@@ -85,7 +85,7 @@
           <p class="date">Mar — Oct 2026</p>
           <div class="body">
             <h3>ERP — Sales, Purchase &amp; Inventory</h3>
-            <p>Backend for a client ERP on SQL Server. Built hybrid search over 1M+ rows — full-text for item names, regex-routed indexed seek for invoice/serial codes (INV- prefixes pollute FTS) — p95 &lt;100ms and p99 &lt;1s under 100-VU k6 load. Migrated the .NET (C#) system from a Windows host to containerized Linux for consistent deploys. Custom warehouse-scoped RBAC.</p>
+            <p>Built the procurement and inventory module end-to-end for a client ERP on .NET/C# and SQL Server — including hybrid search over 1M+ rows (full-text for item names, regex-routed indexed seek for invoice/serial codes) at p95 &lt;100ms and p99 &lt;1s under 100-VU k6 load, plus warehouse-scoped RBAC. Migrated the ERP and its SQL Server database from a Windows host to containerized Linux (Docker) for consistent deploys.</p>
             <p class="plinks"><a href="https://dgclouderp.com/" target="_blank" rel="noopener">dgclouderp.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
             <ul class="tags" aria-label="Technologies"><li>SQL Server FTS</li><li>k6</li><li>Docker</li><li>.NET/C#</li><li>RBAC</li></ul>
           </div>
