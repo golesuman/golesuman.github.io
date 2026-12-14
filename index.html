@@ -43,8 +43,8 @@
   <main id="top">
     <section id="about">
       <p>Hi, I'm Suman — I like building things and then keeping them alive. I'm a DevOps Engineer with 4+ years of building <strong>and operating</strong> cloud-native systems on AWS and Kubernetes.</p>
-      <p>Most recently, I was a Software Engineer at <a href="#" class="inlink">Truenary Solutions</a> (Aug 2022 — Dec 2026), where I owned backend services end-to-end — Python APIs and event-driven pipelines handling <strong>100K+ messages/day from 10K+ IoT devices</strong>, Terraform/CDK infrastructure, CI/CD, and observability with Datadog and Sentry. I care about the little operational details — rollback safety, dry-run validation, error budgets — that separate a system that works from one you can run at 2 AM.</p>
-      <p>When something's slow or expensive, I like fixing it: I've cut Lambda concurrency spend with scheduled scaling, halved Docker build times, and shipped hybrid search over 1M+ rows at p95 &lt;100ms under load.</p>
+      <p>Most recently, I was a Software Engineer at <a href="#" class="inlink">Truenary Solutions</a> (Aug 2022 — Dec 2026), where I owned backend services end-to-end — Python APIs, Terraform/CDK infrastructure, CI/CD, and observability with Datadog and Sentry. I also contributed to an event-driven IoT platform handling <strong>100K+ messages/day from 10K+ IoT devices</strong> by building custom Datadog metrics for firmware-install successes and failures. I care about the little operational details — rollback safety, dry-run validation, error budgets — that separate a system that works from one you can run at 2 AM.</p>
+      <p>When something's slow or expensive, I like fixing it: I've segmented Lambda provisioned concurrency by usage pattern to cut idle spend, optimized Docker builds with slimmer base images and multi-stage builds, and shipped hybrid search over 1M+ rows at p95 &lt;100ms under load.</p>
       <p class="muted">Open to full-time DevOps roles (remote EU/APAC) and fixed-scope consulting.</p>
     </section>
 
@@ -54,7 +54,7 @@
           <p class="date">Aug 2022 — Dec 2026</p>
           <div class="body">
             <h3>Software Engineer · Truenary Solutions</h3>
-            <p>Built and operated serverless + containerized backends (Lambda, API Gateway, AppSync, Kubernetes) — 7 microservices + 3 frontends in production across client platforms. Authored Terraform/CDK/CDK8s modules; owned CI/CD day-to-day (GitHub Actions, GitLab CI) with parallel matrix pipelines, rollback-safe releases, dry-run validation, and post-deploy smoke suites. Observability with Datadog/Sentry/HyperDX cut time-to-detection to minutes.</p>
+            <p>Built and operated serverless + containerized backends (Lambda, API Gateway, AppSync, Kubernetes) — 7 microservices + 3 frontends in production across client platforms. Authored Terraform/CDK/CDK8s modules; owned CI/CD day-to-day (GitHub Actions, GitLab CI) with parallel matrix pipelines, rollback-safe releases, dry-run validation, and post-deploy smoke suites. Observability with Datadog/Sentry/HyperDX, including custom firmware-install metrics for an IoT platform.</p>
             <ul class="tags" aria-label="Technologies"><li>AWS</li><li>Kubernetes</li><li>Terraform</li><li>CDK/CDK8s</li><li>CI/CD</li><li>Datadog</li></ul>
           </div>
         </li>
@@ -67,7 +67,7 @@
           <p class="date">2025 — Dec 2026</p>
           <div class="body">
             <h3>Kinyo — Restaurant Management Platform</h3>
-            <p>Tech lead + platform owner. Kubernetes (DigitalOcean, staging + prod) with Knative + Fission, manifests as code via CDK8s, GitLab matrix CI with server-side dry-run validation and automated smoke suites. Designed the weekly release train — additive-only migrations, backup-first destructive releases, Knative revisions as rollback units. Ingress + cert-manager TLS, KEDA autoscaling, Percona MySQL operator. 2,400+ auto-tagged releases; Docker build times cut by 50%.</p>
+            <p>Technical lead for 6 engineers (design/code reviews, release and architecture decisions, monitoring) and platform owner. Kubernetes (DigitalOcean, staging + prod) with Knative + Fission, manifests as code via CDK8s, GitLab matrix CI with server-side dry-run validation and automated smoke suites. Designed the weekly release train — additive-only migrations, backup-first destructive releases, Knative revisions as rollback units. Ingress + cert-manager TLS, KEDA autoscaling, Percona MySQL operator. 2,400+ auto-tagged releases; Docker builds optimized with slimmer base images and multi-stage builds.</p>
             <p class="plinks"><a href="https://www.kinyoapp.com/" target="_blank" rel="noopener">kinyoapp.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
             <ul class="tags" aria-label="Technologies"><li>Kubernetes</li><li>Knative</li><li>CDK8s</li><li>GitLab CI</li><li>Apollo Federation</li><li>KEDA</li></ul>
           </div>
@@ -76,7 +76,7 @@
           <p class="date">2023 — 2025</p>
           <div class="body">
             <h3>Abra — Smart Home &amp; IoT Platform</h3>
-            <p>Built user/device APIs (REST + GraphQL) incl. EV charging per OCPP 1.6; operated AWS serverless infra for 10,000+ devices — 100K+ MQTT msgs/day through SQS → Lambda → DynamoDB, all IaC (CDK/Terraform). Cut Lambda provisioned-concurrency spend with scheduled Application Auto Scaling — warm at peak, zero overnight.</p>
+            <p>Built user/device APIs (REST + GraphQL) incl. EV charging per OCPP 1.6. Recorded firmware-install success/failure metrics in Datadog for an AWS serverless IoT platform serving 10,000+ devices (100K+ MQTT msgs/day through SQS → Lambda → DynamoDB, IaC with CDK/Terraform) — update outcomes visible beyond infrastructure alerts. Segmented Lambda provisioned concurrency by usage pattern — PC=1 floor for low-volume production functions so emergency alerts avoid cold starts, no PC for continuously busy functions kept warm by frequent message handling, scheduled scaling warm at peak / zero overnight.</p>
             <p class="plinks"><a href="https://www.felltech.io/abraos-cloud" target="_blank" rel="noopener">felltech.io/abraos-cloud<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
             <ul class="tags" aria-label="Technologies"><li>AWS Lambda</li><li>SQS</li><li>DynamoDB</li><li>MQTT</li><li>OCPP 1.6</li></ul>
           </div>
