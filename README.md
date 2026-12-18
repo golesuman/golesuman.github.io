@@ -35,8 +35,12 @@ python3 build.py --drafts   # local preview including drafts (do not commit this
 python3 -m http.server 8000 # preview at http://localhost:8000/blog/
 ```
 
+The blog index has client-side search and pagination (3 posts per page), driven by
+`assets/js/blog-list.js` with shareable `?q=` and `?page=` URLs. Without JavaScript
+the full post list still renders; the controls stay hidden. No server-side work needed.
+
 Commit the generated output (`blog/index.html`, `blog/<slug>/`, `blog/feed.xml`,
-`blog/.generated.json`) together with the Markdown source so GitHub Pages serves it.
+`blog/.generated.json`) together with the Markdown source and assets so GitHub Pages serves it.
 The generator deletes pages for posts that were removed or switched back to draft.
 Drafts are skipped in the HTML and RSS, but the Markdown file in `blog/posts/` is still
 served publicly if committed — keep unpublished drafts out of the repo if that matters.

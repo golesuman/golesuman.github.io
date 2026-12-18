@@ -213,11 +213,18 @@ def tags_html(tags: list[str]) -> str:
 def blog_header() -> str:
     return f"""  <header class="blog-head">
     <a class="blog-brand" href="/">{html.escape(OWNER)}</a>
-    <nav aria-label="Site">
-      <a href="/">Home</a>
-      <a href="/blog/" aria-current="page">Blog</a>
-      <a href="/blog/feed.xml">RSS</a>
-    </nav>
+    <div class="blog-head-right">
+      <div class="blog-tools" hidden>
+        <label class="sr-only" for="post-search">Search posts</label>
+        <input id="post-search" type="search" placeholder="Search" autocomplete="off">
+        <span class="post-count" id="post-count" aria-live="polite"></span>
+      </div>
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/blog/feed.xml">RSS</a>
+      </nav>
+    </div>
   </header>"""
 
 
@@ -229,7 +236,15 @@ def blog_footer() -> str:
   </footer>"""
 
 
-def page(*, title: str, description: str, canonical: str, body: str, og_type: str = "website") -> str:
+def page(
+    *,
+    title: str,
+    description: str,
+    canonical: str,
+    body: str,
+    og_type: str = "website",
+    extra_script: str = "",
+) -> str:
     esc_title = html.escape(title)
     esc_desc = html.escape(description)
     esc_canonical = html.escape(canonical)
@@ -258,6 +273,7 @@ def page(*, title: str, description: str, canonical: str, body: str, og_type: st
 {body}
 </div>
 <script src="/assets/js/script.js"></script>
+{extra_script}
 </body>
 </html>
 """
@@ -311,11 +327,14 @@ def render_index(posts: list[Post]) -> str:
             'The <a href="/blog/feed.xml">RSS feed</a> is ready for the first one.</p>'
         )
 
+    pager = '  <nav class="pagination" aria-label="Blog pages" hidden></nav>' if posts else ""
+
     body = f"""{blog_header()}
   <main class="blog-main">
     <h1 class="list-title">Blog</h1>
     <p class="list-intro">{html.escape(SITE_DESC)}</p>
 {listing}
+{pager}
   </main>
 {blog_footer()}"""
     return page(
@@ -323,6 +342,7 @@ def render_index(posts: list[Post]) -> str:
         description=SITE_DESC,
         canonical=f"{SITE_URL}/blog/",
         body=body,
+        extra_script='<script src="/assets/js/blog-list.js" defer></script>',
     )
 
 

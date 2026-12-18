@@ -36,6 +36,27 @@
 .post-item .post-summary{margin:0;font-size:14px;line-height:1.7}
 .empty{padding:28px 0;border-top:1px solid color-mix(in srgb,var(--heading) 10%,transparent)}
 
+/* ---------- index search + pagination (progressive enhancement) ---------- */
+.blog-head-right{display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap}
+.blog-head .blog-tools{display:flex;align-items:center;gap:10px;margin:0}
+.blog-tools input[type="search"]{width:180px;background:color-mix(in srgb,var(--heading) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--heading) 16%,transparent);border-radius:6px;padding:7px 10px;
+  color:var(--heading);font:13px/1.4 Inter,system-ui,-apple-system,sans-serif}
+.blog-tools input::placeholder{color:var(--body)}
+.blog-tools input[type="search"]:focus{border-color:var(--accent);outline:none}
+.post-count{font-family:var(--mono);font-size:11px;color:var(--body);white-space:nowrap}
+.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 0;
+  padding-top:18px;border-top:1px solid color-mix(in srgb,var(--heading) 12%,transparent)}
+.page-label{font-family:var(--mono);font-size:12px;color:var(--body)}
+.pbtn{background:color-mix(in srgb,var(--heading) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--heading) 16%,transparent);border-radius:6px;padding:7px 12px;
+  color:var(--heading);font:500 13px/1.4 Inter,system-ui,sans-serif;cursor:pointer}
+.pbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.pbtn:disabled{opacity:.4;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
 /* ---------- single post ---------- */
 .post-head{margin-bottom:36px}
 .post-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;
@@ -90,4 +111,6 @@
   .blog-main{padding:36px 0 48px}
   .post-item{grid-template-columns:1fr;gap:6px}
   .post-item .date{margin-top:0}
+  .blog-head-right{width:100%;justify-content:space-between;gap:10px}
+  .blog-tools input[type="search"]{width:130px}
 }

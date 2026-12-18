@@ -25,11 +25,18 @@
 <div class="wrap blog-wrap">
   <header class="blog-head">
     <a class="blog-brand" href="/">Suman Tamang Gole</a>
-    <nav aria-label="Site">
-      <a href="/">Home</a>
-      <a href="/blog/" aria-current="page">Blog</a>
-      <a href="/blog/feed.xml">RSS</a>
-    </nav>
+    <div class="blog-head-right">
+      <div class="blog-tools" hidden>
+        <label class="sr-only" for="post-search">Search posts</label>
+        <input id="post-search" type="search" placeholder="Search" autocomplete="off">
+        <span class="post-count" id="post-count" aria-live="polite"></span>
+      </div>
+      <nav aria-label="Site">
+        <a href="/">Home</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/blog/feed.xml">RSS</a>
+      </nav>
+    </div>
   </header>
   <main class="blog-main">
     <article class="post">
@@ -117,5 +124,6 @@
   </footer>
 </div>
 <script src="/assets/js/script.js"></script>
+
 </body>
 </html>
