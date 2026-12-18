@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>The first 60 seconds of a slow Linux server — Suman Tamang Gole</title>
+<meta name="description" content="A queue-first triage sequence for &quot;the server is slow&quot;: what to run first, how to read each signal, and the traps that fool people under pressure.">
+<link rel="canonical" href="https://sumangole.com.np/blog/slow-linux-server-first-60-seconds/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The first 60 seconds of a slow Linux server — Suman Tamang Gole">
+<meta property="og:description" content="A queue-first triage sequence for &quot;the server is slow&quot;: what to run first, how to read each signal, and the traps that fool people under pressure.">
+<meta property="og:url" content="https://sumangole.com.np/blog/slow-linux-server-first-60-seconds/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Suman Tamang Gole — Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script>try{var t=localStorage.getItem('stg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<button id="theme-toggle" class="tbtn" aria-label="Toggle theme">
+  <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.9A8.9 8.9 0 0 1 9.1 3.3a9 9 0 1 0 11.6 11.6Z"/></svg>
+</button>
+<div class="wrap blog-wrap">
+  <header class="blog-head">
+    <a class="blog-brand" href="/">Suman Tamang Gole</a>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/blog/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main class="blog-main">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span aria-hidden="true">·</span><span>3 min read</span></p>
+        <h1>The first 60 seconds of a slow Linux server</h1>
+        <p class="post-summary">A queue-first triage sequence for &quot;the server is slow&quot;: what to run first, how to read each signal, and the traps that fool people under pressure.</p>
+        <ul class="tags" aria-label="Tags"><li>linux</li><li>sre</li><li>troubleshooting</li></ul>
+      </header>
+      <div class="post-body">
+<p>&ldquo;The server is slow&rdquo; is not a diagnosis. Before typing a command, I ask two things: who is affected (everyone or one endpoint?), and what changed (a deploy, a traffic spike, a backup, a certificate expiring?). That 30-second conversation usually narrows the search more than the first command does.</p>
+<p>Then I treat it as a queue problem. <strong>Slow means something is queueing.</strong> Latency is queue time plus service time, so the job is to find which queue is filling up.</p>
+<h2>The 60-second triage</h2>
+<p>Run these in order and read them together:</p>
+<pre><code class="language-bash">uptime                 # load avg 1/5/15 vs nproc
+nproc
+free -h                # read &quot;available&quot;, not &quot;free&quot;
+df -h; df -i           # space and inodes
+vmstat 1 5             # r b si so us sy id wa st
+dmesg -T | tail -40    # OOM killer, IO errors, NIC errors
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely queue</th>
+<th>Next command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> &gt; cores, <code>us</code>+<code>sy</code> high</td>
+<td>CPU run-queue</td>
+<td><code>ps aux --sort=-%cpu</code> · <code>mpstat -P ALL 1</code></td>
+</tr>
+<tr>
+<td><code>b</code> &gt; 0, <code>wa</code> high, <code>aqu-sz</code> high</td>
+<td>Blocked on disk/IO</td>
+<td><code>iostat -xz 1 3</code> · <code>pidstat -d 1 3</code></td>
+</tr>
+<tr>
+<td><code>si</code>/<code>so</code> &gt; 0, available memory low</td>
+<td>Memory pressure / swap</td>
+<td><code>ps aux --sort=-%mem</code> · <code>cat /proc/pressure/memory</code></td>
+</tr>
+<tr>
+<td><code>st</code> &gt; 0</td>
+<td>Hypervisor steal</td>
+<td>provider CPU metrics</td>
+</tr>
+<tr>
+<td>load high, <code>r</code> low, <code>b</code> &gt; 0, IO quiet</td>
+<td>D-state (NFS hang, stuck disk)</td>
+<td><code>ps -eo pid,stat,comm</code> and look for <code>D</code></td>
+</tr>
+<tr>
+<td>listener <code>Send-Q</code> full, retransmits</td>
+<td>Network backlog</td>
+<td><code>ss -lnt</code> · <code>ss -ti</code></td>
+</tr>
+<tr>
+<td>everything idle</td>
+<td>App or dependency layer</td>
+<td>traces, <code>strace -c -p PID</code>, DNS, DB pool</td>
+</tr>
+</tbody>
+</table>
+<p>If all resources look idle, the queue is higher up the stack — a connection pool, a lock, GC, DNS, or a downstream dependency. That is where &ldquo;slow server&rdquo; usually lives.</p>
+<h2>Inside a container, <code>top</code> lies</h2>
+<p>A container&rsquo;s <code>top</code> shows host CPU, not your limits. Read the cgroup files and pressure stall information instead:</p>
+<pre><code class="language-bash">cat /sys/fs/cgroup/cpu.stat        # nr_throttled, throttled_usec
+cat /sys/fs/cgroup/memory.events   # oom, oom_kill
+cat /proc/pressure/{cpu,io,memory} # PSI: avg10 = % time stalled
+</code></pre>
+<p>PSI is the clearest signal: it tells you whether tasks are actually stalled on a resource, rather than just how busy it is.</p>
+<h2>Traps worth memorizing</h2>
+<ul>
+<li><strong>Low <code>free</code> memory is normal</strong> — it is page cache. Read <em>available</em>.</li>
+<li><strong>Load average counts D-state tasks</strong>, not just runnable ones. High load with idle CPU means IO.</li>
+<li><strong><code>%util</code> at 100% is not automatically saturation</strong> — NVMe handles parallel IO. Trust <code>await</code> and <code>aqu-sz</code>.</li>
+<li><strong>High CPU is not the same as slow.</strong> Slow means latency, not utilization.</li>
+<li><strong><code>iostat</code>&lsquo;s first sample is since boot.</strong> Always take at least two intervals.</li>
+<li><strong>One slow endpoint is not a slow server.</strong> Check the dependency and the request path first.</li>
+</ul>
+<h2>In an incident, mitigate before you diagnose</h2>
+<p>Preserve evidence first (<code>top -b -n1</code>, <code>vmstat 5 3</code>, recent logs), then relieve pressure — roll back the deploy, drain or scale out, restart the leaky service — and only then root-cause with the snapshot in hand. Finally, add the symptom-based alert or dashboard panel that would have caught it earlier.</p>
+<p>The whole sequence fits on one page. The point is not to run every command; it is to always know which queue you are looking at before you touch anything.</p>      </div>
+      <footer class="post-foot">
+        <a href="/blog/">← All posts</a>
+      </footer>
+    </article>
+  </main>
+  <footer class="blog-footer">
+    <span>© 2026 Suman Tamang Gole</span>
+    <span><a href="/blog/feed.xml">RSS feed</a></span>
+  </footer>
+</div>
+<script src="/assets/js/script.js"></script>
+</body>
+</html>

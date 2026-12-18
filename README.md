@@ -23,3 +23,22 @@ Static portfolio for GitHub Pages + custom domain via CNAME.
 
 ## Update resume
 Re-export PDF to `Resume/Suman_Tamang_Gole_DevOps.pdf`, then copy over `portfolio-site/Suman_Tamang_Gole_DevOps.pdf` so the Download button stays fresh.
+
+## Blog
+Posts are Markdown files in `blog/posts/` with front matter (`title`, `date`, `summary`,
+optional `tags`, `slug`, `draft`). `build.py` generates the static pages:
+
+```bash
+cd portfolio-site
+python3 build.py            # published posts only -> blog/index.html, blog/<slug>/index.html, blog/feed.xml
+python3 build.py --drafts   # local preview including drafts (do not commit this output)
+python3 -m http.server 8000 # preview at http://localhost:8000/blog/
+```
+
+Commit the generated output (`blog/index.html`, `blog/<slug>/`, `blog/feed.xml`,
+`blog/.generated.json`) together with the Markdown source so GitHub Pages serves it.
+The generator deletes pages for posts that were removed or switched back to draft.
+Drafts are skipped in the HTML and RSS, but the Markdown file in `blog/posts/` is still
+served publicly if committed — keep unpublished drafts out of the repo if that matters.
+`blog/posts/_TEMPLATE.md` is ignored by the build; copy it to start a post.
+Requires Python 3.10+ and `pip install markdown` (the `markdown` package).
