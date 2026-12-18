@@ -8,6 +8,16 @@
     <language>en</language>
     <lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>Boring rollbacks: running a weekly release train across ten services</title>
+      <link>https://sumangole.com.np/blog/boring-rollbacks-weekly-release-train/</link>
+      <guid isPermaLink="true">https://sumangole.com.np/blog/boring-rollbacks-weekly-release-train/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Decisions behind a Kubernetes release process built around a weekly train, additive migrations, server-side validation and rollbacks you never have to think about.</description>
+      <category>kubernetes</category>
+      <category>cicd</category>
+      <category>devops</category>
+    </item>
+    <item>
       <title>An event-driven order pipeline on AWS: what at-least-once delivery actually requires</title>
       <link>https://sumangole.com.np/blog/event-driven-order-pipeline-on-aws/</link>
       <guid isPermaLink="true">https://sumangole.com.np/blog/event-driven-order-pipeline-on-aws/</guid>

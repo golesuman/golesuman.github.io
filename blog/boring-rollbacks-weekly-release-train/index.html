@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Boring rollbacks: running a weekly release train across ten services — Suman Tamang Gole</title>
+<meta name="description" content="Decisions behind a Kubernetes release process built around a weekly train, additive migrations, server-side validation and rollbacks you never have to think about.">
+<link rel="canonical" href="https://sumangole.com.np/blog/boring-rollbacks-weekly-release-train/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Boring rollbacks: running a weekly release train across ten services — Suman Tamang Gole">
+<meta property="og:description" content="Decisions behind a Kubernetes release process built around a weekly train, additive migrations, server-side validation and rollbacks you never have to think about.">
+<meta property="og:url" content="https://sumangole.com.np/blog/boring-rollbacks-weekly-release-train/">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="Suman Tamang Gole — Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/blog.css">
+<script>try{var t=localStorage.getItem('stg-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<button id="theme-toggle" class="tbtn" aria-label="Toggle theme">
+  <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M5.1 18.9l1.7-1.7M17.2 6.8l1.7-1.7"/></svg>
+  <svg class="i-moon" viewBox="0 0 24 24"><path d="M20.7 14.9A8.9 8.9 0 0 1 9.1 3.3a9 9 0 1 0 11.6 11.6Z"/></svg>
+</button>
+<div class="wrap blog-wrap">
+  <header class="blog-head">
+    <a class="blog-brand" href="/">Suman Tamang Gole</a>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/blog/feed.xml">RSS</a>
+    </nav>
+  </header>
+  <main class="blog-main">
+    <article class="post">
+      <header class="post-head">
+        <p class="post-meta"><time datetime="2026-12-18">Dec 18, 2026</time><span aria-hidden="true">·</span><span>8 min read</span></p>
+        <h1>Boring rollbacks: running a weekly release train across ten services</h1>
+        <p class="post-summary">Decisions behind a Kubernetes release process built around a weekly train, additive migrations, server-side validation and rollbacks you never have to think about.</p>
+        <ul class="tags" aria-label="Tags"><li>kubernetes</li><li>cicd</li><li>devops</li></ul>
+      </header>
+      <div class="post-body">
+<p>A green pipeline is not the same as a healthy system. After enough releases you learn to trust the ceremony around the deploy more than the colour of the build — and you still watch the dashboards for a while afterwards, because &ldquo;green&rdquo; can just mean &ldquo;quiet&rdquo;.</p>
+<p>This post is about the decisions behind a Kubernetes release process for a set of backend services and frontends: a weekly release train, thousands of tagged releases, and a deliberate effort to make rollback boring. It&rsquo;s written generically on purpose — the choices and their trade-offs are the interesting part, not the system they happened in.</p>
+<h2>Decision 1: a train, not ad-hoc deploys</h2>
+<p>Instead of deploying whenever a change was ready, changes went out on a weekly train. Each service was auto-tagged as it joined the release, staging was the rehearsal, and production was a scheduled event rather than a reflex.</p>
+<p>What worked: a predictable cadence made reviews and monitoring tractable. A small team could plan which changes were in the same window, review them together, and actually watch the result instead of being permanently mid-deploy. The train also made &ldquo;what went out this week?&rdquo; answerable from tags rather than from someone&rsquo;s memory.</p>
+<p>What didn&rsquo;t: urgent fixes don&rsquo;t wait for a train. If you don&rsquo;t define an emergency lane up front, people invent one under pressure — usually with less review than the normal path. The exception needs its own rules: who can trigger it, what evidence is required, and where it gets recorded. That lane is the subject of a section below.</p>
+<h2>Decision 2: migrations must be additive</h2>
+<p>The first rule of the train was that a code deploy must not require an irreversible database change. Schema changes were additive: new nullable columns, new tables, new indexes. Code that read the new shape shipped after the shape existed, and code that depended on an old field was removed only after nobody read it. Destructive operations were backup-first and scheduled separately from the train.</p>
+<p>What worked: old and new versions of a service could coexist during a rollout, and a rollback of code didn&rsquo;t require a rollback of the database. That single property removed most of the fear from releases.</p>
+<p>What didn&rsquo;t: &ldquo;additive-only&rdquo; accumulates debris. Old columns and compatibility shims stay longer than anyone likes, and the cleanup phase needs an owner and a window or it never happens. The discipline is two-phase — add, then remove later — not &ldquo;never remove&rdquo;. A forgotten cleanup is technical debt with an expiry date nobody tracks.</p>
+<h2>Decision 3: validate before, smoke-test after</h2>
+<p>The pipeline did two things that a green build alone doesn&rsquo;t do: it validated manifests with a server-side dry run before applying them, and it ran automated smoke tests after the deploy. Matrix builds ran the same steps across services so a change couldn&rsquo;t pass in one place and fail in another for boring reasons.</p>
+<p>What worked: a large share of bad changes failed before reaching production — invalid manifests and obviously broken endpoints never got the chance. The dry run was especially good at catching mistakes that only show up when the API server applies the object rather than when a local tool renders it.</p>
+<p>What didn&rsquo;t: a dry run is a validation, not a simulation of production. It cannot catch runtime configuration drift, bad secrets, or a dependency that responds differently under load. And a passing smoke suite still doesn&rsquo;t prove the system is healthy — it proves the happy path answered a few requests. That&rsquo;s why the release ritual included watching dashboards afterwards, and why &ldquo;green&rdquo; was never treated as the end of the release.</p>
+<h2>Decision 4: rollback is a traffic shift</h2>
+<p>The services ran on immutable, revision-based workloads: each deploy produced a new revision, and the previous revision stayed available. Rolling back meant pointing traffic at the old revision — no rebuild, no reapply, no digging through what the last commit did.</p>
+<p>What worked: rollback became something anyone on the team could do without a debate. It took seconds, it was reversible again, and because it was boring, people actually used it instead of trying to fix forward under pressure.</p>
+<p>What didn&rsquo;t: a traffic shift only rolls back the code. Database changes, queued messages, and external side effects don&rsquo;t follow the traffic back. That&rsquo;s the reason for decision 2 — a rollback that leaves incompatible state behind is not a rollback, it&rsquo;s a new incident.</p>
+<h2>When the train is too slow: hotfixing production</h2>
+<p>The emergency lane exists for a real production failure: a user-visible break, a data risk, or an SLO breach. &ldquo;This bug is annoying&rdquo; is not a hotfix. Having a named severity gate matters, because the word &ldquo;urgent&rdquo; otherwise becomes the default way to bypass review.</p>
+<p>The first question is not &ldquo;how fast can we ship a fix?&rdquo; but <strong>&ldquo;is rollback faster and safer than fixing forward?&rdquo;</strong> If the bad release is identifiable, shifting traffic back to the previous revision usually wins. Roll first, then diagnose; a hotfix competes with rollback, it doesn&rsquo;t replace it.</p>
+<p>When a forward fix really is the right move, the path we used looked like this:</p>
+<ol>
+<li><strong>Contain before you fix.</strong> Stop the bleeding however you can — roll back traffic, turn off the affected path, throttle — and preserve the evidence first. Logs and dashboards from the moments before the change are the things you&rsquo;ll wish you had later.</li>
+<li><strong>Branch from the released tag, not from the tip of the main branch.</strong> The branch may contain work that was never reviewed or released. A hotfix carries one change with one purpose; no &ldquo;while we&rsquo;re here&rdquo; refactors.</li>
+<li><strong>Keep the guardrails, shorten the wait.</strong> Tests, server-side validation and the smoke suite still run. What changes is the scheduling: a named reviewer, a fast lane through the pipeline, and an explicit auto-tag so the hotfix is traceable later. Skipping validation under pressure is exactly when you ship a second incident.</li>
+<li><strong>Smoke-test the path that failed, then watch.</strong> A generic green smoke suite isn&rsquo;t enough. The acceptance criteria are the symptom disappearing and the relevant error rate returning to normal, observed after the deploy — not the pipeline finishing.</li>
+<li><strong>Write the incident note while it&rsquo;s fresh.</strong> Timeline, cause, fix, and a follow-up ticket. The hotfix buys time; it isn&rsquo;t the final answer.</li>
+</ol>
+<p>What worked: branching from the release tag kept unreleased work out of a panicked deploy; keeping the pipeline guardrails meant hotfixes didn&rsquo;t create a new class of failure; and the severity gate stopped every important-looking bug from claiming the emergency lane.</p>
+<p>What didn&rsquo;t: one early hotfix picked up an unrelated change that was sitting on the branch — after that, &ldquo;one change only&rdquo; became a hard rule. A fix that needed a schema change couldn&rsquo;t be rolled back cleanly, which is the practical reason migrations stayed additive. And follow-up tickets rotted unless someone owned them: the regression test or guardrail that would have caught the failure never landed, so the same class of bug came back.</p>
+<p>The leadership side is deciding who calls the severity, who drives the fix, and who communicates. The person in the middle of debugging shouldn&rsquo;t also be the one updating everyone.</p>
+<h2>Decision 5: smaller images as pipeline hygiene</h2>
+<p>Builds used multi-stage images with only the runtime packages and artifacts in the final layer. Images went from gigabytes to hundreds of megabytes, and builds got faster as a side effect.</p>
+<p>What worked: less to pull, less to scan, less to store, and a smaller attack surface. Faster image builds meant the train&rsquo;s pipelines finished sooner, which made the weekly window feel less like a bottleneck.</p>
+<p>What didn&rsquo;t: multi-stage builds are harder to debug when something is missing at runtime — the tool you need to inspect the failure is often the tool you deliberately left out. Keeping a separate debug variant (not shipped) is worth the small extra effort.</p>
+<h2>The human part</h2>
+<p>As the technical lead on a small team, most of the work around this process wasn&rsquo;t tooling. It was design and code reviews, deciding what was safe to put on the train, and explaining why the unglamorous rules existed. Leadership in that context is mostly explaining trade-offs clearly when everyone is tired — and being willing to say &ldquo;this one waits for next week&rdquo;.</p>
+<p>A lesson that stuck: release discipline matters more than release speed. A team can ship quickly and still be frightened of deploys; a team with a predictable train, reversible changes and a boring rollback can ship calmly.</p>
+<h2>What I&rsquo;d do differently</h2>
+<ul>
+<li><strong>Define the emergency lane from day one</strong>, with a lighter but explicit review path.</li>
+<li><strong>Track cleanup of additive migrations</strong> as real work with a deadline, not a someday task.</li>
+<li><strong>Make state changes as reversible as code.</strong> A traffic-shift rollback is only half a story if the data moved with it.</li>
+<li><strong>Release gates based on SLOs, not just checks.</strong> Green plus elevated error rate should stop a train the same way a failed test does.</li>
+<li><strong>Publish the release-evidence trail</strong> — what was watched, for how long, and what would have stopped the train — so the next person doesn&rsquo;t have to learn the ritual by rumour.</li>
+</ul>
+<h2>Rules of thumb</h2>
+<ul>
+<li>Prefer a predictable cadence over deploy-on-demand; define the exception path explicitly.</li>
+<li>Make migrations additive and destructive changes backup-first; schedule the cleanup.</li>
+<li>Validate before apply, smoke-test after, and never treat green as healthy.</li>
+<li>Keep the previous revision warm: rollback should be a traffic shift, not a project.</li>
+<li>Shrink images for speed and safety, but keep a way to debug the result.</li>
+<li>Boring is a feature. The best rollback is the one nobody has to think about.</li>
+</ul>      </div>
+      <footer class="post-foot">
+        <a href="/blog/">← All posts</a>
+      </footer>
+    </article>
+  </main>
+  <footer class="blog-footer">
+    <span>© 2026 Suman Tamang Gole</span>
+    <span><a href="/blog/feed.xml">RSS feed</a></span>
+  </footer>
+</div>
+<script src="/assets/js/script.js"></script>
+</body>
+</html>
