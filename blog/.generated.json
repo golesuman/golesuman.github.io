@@ -1,4 +1,5 @@
 [
+  "event-driven-order-pipeline-on-aws",
   "hybrid-search-on-sql-server",
   "slow-linux-server-first-60-seconds"
 ]

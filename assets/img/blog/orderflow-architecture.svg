@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 575" width="900" height="575" role="img" aria-label="Event-driven order pipeline: client, edge, API handler, DynamoDB, streams, publisher, EventBridge, inventory and notifier, with a dead-letter queue and replay path">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#9C968A"/>
+    </marker>
+    <style>
+      .box{fill:#24221E;stroke:#544F46;stroke-width:1}
+      .hi{fill:#2E281C;stroke:#8A6526;stroke-width:1.2}
+      .t{fill:#F5F1E8;font:600 17px Inter,system-ui,-apple-system,sans-serif}
+      .s{fill:#A39E93;font:14px Inter,system-ui,-apple-system,sans-serif}
+      .lbl{fill:#C9C2B6;font:13.5px Inter,system-ui,-apple-system,sans-serif}
+      .ar{fill:none;stroke:#9C968A;stroke-width:1.5;marker-end:url(#a)}
+      .dash{fill:none;stroke:#8A6526;stroke-width:1.4;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect x=".5" y=".5" width="899" height="574" rx="12" fill="#191816" stroke="#3A352E"/>
+
+  <!-- request path -->
+  <rect class="box" x="10" y="60" width="130" height="74" rx="8"/>
+  <text class="t" x="75" y="90" text-anchor="middle">Client</text>
+  <text class="s" x="75" y="111" text-anchor="middle">POST /orders + key</text>
+
+  <rect class="box" x="180" y="60" width="175" height="74" rx="8"/>
+  <text class="t" x="267" y="90" text-anchor="middle">Edge</text>
+  <text class="s" x="267" y="111" text-anchor="middle">CDN · WAF · throttle</text>
+
+  <rect class="box" x="395" y="60" width="195" height="74" rx="8"/>
+  <text class="t" x="492" y="90" text-anchor="middle">API handler</text>
+  <text class="s" x="492" y="111" text-anchor="middle">claim key · write order</text>
+
+  <rect class="hi" x="630" y="60" width="250" height="74" rx="8"/>
+  <text class="t" x="755" y="90" text-anchor="middle">DynamoDB (single table)</text>
+  <text class="s" x="755" y="111" text-anchor="middle">orders · catalog · stock</text>
+
+  <path class="ar" d="M140 97 H174"/>
+  <path class="ar" d="M355 97 H389"/>
+  <path class="ar" d="M590 97 H624"/>
+
+  <!-- events follow the write -->
+  <rect class="box" x="630" y="182" width="250" height="62" rx="8"/>
+  <text class="t" x="755" y="207" text-anchor="middle">DynamoDB Streams</text>
+  <text class="s" x="755" y="229" text-anchor="middle">INSERT / MODIFY on the order</text>
+
+  <rect class="box" x="395" y="182" width="195" height="62" rx="8"/>
+  <text class="t" x="492" y="207" text-anchor="middle">Publisher</text>
+  <text class="s" x="492" y="229" text-anchor="middle">retries until accepted</text>
+
+  <rect class="hi" x="180" y="182" width="175" height="62" rx="8"/>
+  <text class="t" x="267" y="207" text-anchor="middle">EventBridge bus</text>
+  <text class="s" x="267" y="229" text-anchor="middle">at-least-once routing</text>
+
+  <path class="ar" d="M755 134 V176"/>
+  <path class="ar" d="M630 213 H594"/>
+  <path class="ar" d="M395 213 H359"/>
+
+  <!-- consumers -->
+  <rect class="box" x="180" y="306" width="195" height="86" rx="8"/>
+  <text class="t" x="277" y="336" text-anchor="middle">Inventory consumer</text>
+  <text class="s" x="277" y="357" text-anchor="middle">one conditional stock txn</text>
+  <text class="s" x="277" y="378" text-anchor="middle">reserved / rejected</text>
+
+  <rect class="box" x="425" y="306" width="175" height="86" rx="8"/>
+  <text class="t" x="512" y="336" text-anchor="middle">Notifier</text>
+  <text class="s" x="512" y="357" text-anchor="middle">status → webhook</text>
+  <text class="s" x="512" y="378" text-anchor="middle">at-least-once too</text>
+
+  <rect class="box" x="630" y="306" width="250" height="86" rx="8"/>
+  <text class="t" x="755" y="336" text-anchor="middle">Webhook</text>
+  <text class="s" x="755" y="357" text-anchor="middle">may receive duplicates</text>
+  <text class="s" x="755" y="378" text-anchor="middle">failure ≠ delivered</text>
+
+  <path class="ar" d="M267 244 V300"/>
+  <text class="lbl" x="282" y="278">OrderPlaced</text>
+  <path class="dash" d="M375 349 H419"/>
+  <text class="lbl" x="397" y="337" text-anchor="middle">events</text>
+  <path class="ar" d="M600 349 H624"/>
+
+  <!-- failure and replay rail -->
+  <rect class="box" x="10" y="452" width="240" height="78" rx="8"/>
+  <text class="t" x="130" y="482" text-anchor="middle">Dead-letter queue + alarm</text>
+  <text class="s" x="130" y="504" text-anchor="middle">retries exhausted · 14d</text>
+
+  <rect class="box" x="300" y="452" width="260" height="78" rx="8"/>
+  <text class="t" x="430" y="482" text-anchor="middle">Replay</text>
+  <text class="s" x="430" y="504" text-anchor="middle">re-emit or archive replay</text>
+
+  <rect class="hi" x="610" y="452" width="270" height="78" rx="8"/>
+  <text class="t" x="745" y="482" text-anchor="middle">Idempotent consumers</text>
+  <text class="s" x="745" y="504" text-anchor="middle">duplicates become no-ops</text>
+
+  <path class="dash" d="M252 392 L135 446"/>
+  <path class="ar" d="M250 491 H294"/>
+  <path class="ar" d="M560 491 H604"/>
+
+  <text class="lbl" x="450" y="552" text-anchor="middle">The order write is the source of truth. Events follow from it; failures are visible and replayable.</text>
+</svg>
