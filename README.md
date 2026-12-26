@@ -46,3 +46,14 @@ Drafts are skipped in the HTML and RSS, but the Markdown file in `blog/posts/` i
 served publicly if committed — keep unpublished drafts out of the repo if that matters.
 `blog/posts/_TEMPLATE.md` is ignored by the build; copy it to start a post.
 Requires Python 3.10+ and `pip install markdown` (the `markdown` package).
+
+## Labs
+The Labs section in `index.html` links to the interactive lab apps. Each app lives in its own repo under `github.com/golesuman/<name>` and is served from its own GitHub Pages site — no app files are copied into this repo, so there is nothing to sync here.
+
+| Lab | Live | Source |
+| --- | --- | --- |
+| Scale Studio — Interactive System Design | `https://golesuman.github.io/scale-studio/` | `https://github.com/golesuman/scale-studio` |
+| Algo Tracer — LeetCode Patterns, Traced | `https://golesuman.github.io/algo-tracer/` | `https://github.com/golesuman/algo-tracer` |
+| DB Internals — How Databases Work | `https://golesuman.github.io/db-internals/` | `https://github.com/golesuman/db-internals` |
+
+To add a lab, add its card to the Labs section in `index.html`.
