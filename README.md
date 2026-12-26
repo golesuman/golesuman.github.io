@@ -55,6 +55,5 @@ The Labs section in `index.html` links to the interactive lab apps. Each app liv
 | Scale Studio — Interactive System Design | `https://golesuman.github.io/scale-studio/` | `https://github.com/golesuman/scale-studio` |
 | Algo Tracer — LeetCode Patterns, Traced | `https://golesuman.github.io/algo-tracer/` | `https://github.com/golesuman/algo-tracer` |
 | DB Internals — How Databases Work | `https://golesuman.github.io/db-internals/` | `https://github.com/golesuman/db-internals` |
-| Computer Fundamentals — From Bits to the OS | `https://golesuman.github.io/computer-fundamentals/` | `https://github.com/golesuman/computer-fundamentals` |
 
 To add a lab, add its card to the Labs section in `index.html`.
